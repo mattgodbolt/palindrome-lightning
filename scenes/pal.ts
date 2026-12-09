@@ -16,7 +16,7 @@
 import gsap from "gsap";
 
 import type { SceneContext } from "../anim/reveal-scene.js";
-import { css, el, plot, rgbToYuv, uniqueId, yuvToRgb } from "./lib.js";
+import { SKIN, css, el, hueRing, plot, rgbToYuv, uniqueId, yuvToRgb } from "./lib.js";
 
 const CX = 400;
 const CY = 390;
@@ -28,7 +28,6 @@ const CAPTION_Y = 680;
 const WAVE_X = 860;
 const WAVE_W = 620;
 const WAVE_CYCLES = 2;
-const SKIN = { r: 0.85, g: 0.6, b: 0.45 };
 
 // The "screen": a sent-colour chip, then a stack of picture lines.
 const CHIP_X = 860;
@@ -76,22 +75,8 @@ export default function ({ stage, steps }: SceneContext): void {
     css(yuvToRgb(y, m * Math.cos(angle), m * Math.sin(angle)));
 
   // --- the wheel (hidden until the lead-in has explained the angle) ---------
-  const ring = el("g", { opacity: 0 }, back);
-  const N = 90;
-  for (let i = 0; i < N; i++) {
-    const a0 = (i / N) * 2 * Math.PI;
-    const a1 = ((i + 1.05) / N) * 2 * Math.PI;
-    const [r0, r1] = [290, 330];
-    const p = (r: number, a: number) => `${CX + r * Math.cos(a)},${CY - r * Math.sin(a)}`;
-    el(
-      "path",
-      {
-        d: `M${p(r0, a0)} L${p(r1, a0)} A${r1},${r1} 0 0 0 ${p(r1, a1)} L${p(r0, a1)} A${r0},${r0} 0 0 1 ${p(r0, a0)} Z`,
-        fill: colourAt((a0 + a1) / 2, 0.3),
-      },
-      ring,
-    );
-  }
+  const ring = hueRing(back, CX, CY, 290, 330, (a) => colourAt(a, 0.3));
+  ring.setAttribute("opacity", "0");
   const axes = el("g", { class: "wave-axes" }, back);
   el("line", { x1: CX - 280, x2: CX + 280, y1: CY, y2: CY }, axes);
   el("line", { x1: CX, x2: CX, y1: CY - 280, y2: CY + 280 }, axes);
@@ -358,8 +343,18 @@ export default function ({ stage, steps }: SceneContext): void {
 
   // 5. PAL. Odd lines are sent exactly as NTSC sends every line, so they are
   //    still wrong. Say so, or the audience assumes PAL fixes every line.
+  //    And a nod to where it came from (the Berlin slide used to do this).
+  const credit = stage.label({
+    x: CX,
+    y: 758,
+    text: "PAL: Walter Bruch, Telefunken, 1963",
+    className: "credit-label",
+  });
+  credit.el.setAttribute("opacity", "0");
   t = steps.now();
-  steps.to(evenLines, { fill: notYet, duration: 0.5 }, t);
+  steps
+    .to(evenLines, { fill: notYet, duration: 0.5 }, t)
+    .to(credit.el, { opacity: 1, duration: 0.4 }, t + 0.3);
   caption(t, "PAL: Phase Alternating Line", "odd lines: just like NTSC. Still wrong!", "odd-line");
   steps.step();
 

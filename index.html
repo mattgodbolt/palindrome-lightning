@@ -18,7 +18,7 @@
           <h1>PALindrome</h1>
           <p class="subtitle">How I accidentally wrote a 1980s TV simulator</p>
           <p class="byline">Matt Godbolt</p>
-          <p class="venue">Meeting C++ 2026, Berlin</p>
+          <p class="venue">C++ Usergroup Vienna, 15 December 2026</p>
         </section>
 
         <section
@@ -64,6 +64,20 @@
         ></section>
 
         <section
+          data-markdown="slides/cpp.md"
+          data-separator="^-----"
+          data-separator-vertical="^---"
+          data-separator-notes="^Notes:"
+        ></section>
+
+        <section
+          data-markdown="slides/wonderboy.md"
+          data-separator="^-----"
+          data-separator-vertical="^---"
+          data-separator-notes="^Notes:"
+        ></section>
+
+        <section
           data-markdown="slides/end.md"
           data-separator="^-----"
           data-separator-vertical="^---"
@@ -100,8 +114,8 @@
           smartypants: true,
         },
         plugins: [Markdown, Highlight, RevealNotes, RevealScene(), RevealQR()],
-        // Five minutes. At comedy breakneck pace.
-        totalTime: 5 * 60,
+        // Twenty minutes: the five-minute lightning talk at a saner pace, plus C++.
+        totalTime: 20 * 60,
       });
     </script>
   </body>

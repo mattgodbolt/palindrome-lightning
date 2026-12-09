@@ -7,7 +7,8 @@ Guidance for Claude Code when working in this repository.
 Matt Godbolt's **five-minute lightning talk on PAL** and
 [PALindrome](https://github.com/mattgodbolt/PALindrome), for Meeting C++ 2026 in
 Berlin. Delivered at comedy breakneck pace, so slides are fast and visual: lots
-of animated scenes, very few words.
+of animated scenes, very few words. Now extended to 20 minutes for the C++
+Usergroup Vienna (15 December 2026) with three C++ slides; see `Notes.md`.
 
 The arc: how a CRT works, how the black-and-white signal drives it (H sync,
 V sync), the trick that sneaks colour in, why PAL beats NTSC (and that it
@@ -37,7 +38,8 @@ toolkit, without the CppCon artwork or `reveal-ce`.
 ```
 ├── index.html      # reveal.js config, title slide, slide orchestration
 ├── slides/         # the slides (markdown, one file per topic)
-├── scenes/         # animated scenes: crt, scan, colour, pal, chain (+ lib.ts helpers)
+├── scenes/         # animated scenes: crt, scan, colour, pal, chain, phasor, pipeline, simd
+│                   #   (+ lib.ts, code.ts listings in SVG, caption.ts)
 ├── anim/           # the seekable-diagram toolkit (see anim/README.md)
 ├── plugins/        # reveal-qr.ts (QR codes in the margin)
 ├── images/         # HRT logo, favicon, PALindrome output

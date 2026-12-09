@@ -1,15 +1,51 @@
 # Notes
 
-Five-minute lightning talk, Meeting C++ 2026, Berlin. Comedy breakneck pace.
+Five-minute lightning talk, first given at Meeting C++ 2026, Berlin, at comedy
+breakneck pace. Now a 20-minute version for the C++ Usergroup Vienna, Tuesday
+15 December 2026 (https://cppusergroupvienna.org/): the same talk at a saner
+pace, plus about five minutes of C++.
 
-## Outline (with rough timings)
+## Vienna version (20 min)
+
+The Berlin slide is gone (it was the weakest); the PAL scene credits Walter
+Bruch at Telefunken instead. After the PALindrome chain and before the Wonder
+Boy payoff, four C++ slides (`slides/cpp.md`):
+
+0. How a TV reads an angle (`scenes/demod.ts`, 5 presses): synchronous
+   demodulation with the real loop from `ChromaDecoder::decode_segment`
+   (`lib/chroma_decoder.cpp`): the colour times the oscillator's real and
+   imaginary parts, low-passed, gives U and V, i.e. the PAL slide's arrow and
+   skin tone. The last press reprises the phase error. Exact maths (mean of
+   cos(x-h)cos(x) is cos(h)/2), slowed frequency.
+1. Spinning the dot, in C++ (`scenes/phasor.ts`, 5 presses): PALindrome's `Phasor`
+   (`lib/include/palindrome/phasor.hpp`), what `std::complex` `operator*`
+   compiles to (a NaN check and `call __muldc3`; GCC 16.2 -O2, checked on
+   Compiler Explorer 2026-12-09), the hand-written `cmul` (`cmul.hpp`), and
+   rounding drift cured by renormalising every 1024 samples.
+2. One pipeline, two ways (`scenes/pipeline.ts`, 4 presses): `pipe::run`
+   (`pipeline_run.hpp`, call site in `cli/render_command.cpp`), serial vs a
+   stdexec thread per stage, `continues_on` hops, and the same pixels either
+   way (`lib/test/PipelineRunTest.cpp` checks threaded == serial). The stage
+   costs in the Gantt chart are a cartoon.
+3. std::simd, a teaser (`scenes/simd.ts`, 4 presses): the AVX2 decimate-by-2
+   tier of `convolve_strip` (`lib/fir.cpp`) vs a `std::simd` rewrite with
+   `permute<8>(w, [](auto i) { return 2 * i; })`. The rewrite compiles on GCC
+   16.2 x86-64 to vpermd/vblendps + vfmadd231ps. Checked on Compiler Explorer
+   2026-12-09: no `<simd>` on GCC 16.2 or trunk for AArch64, none in Clang
+   trunk's libc++, and no `std::simd::fma` in GCC's. Context in PALindrome's
+   `docs/simd.md`.
+
+Possible uses of spare time: the interlace aside on the signal slide, the
+Firetrack B&W trick.
+
+## Outline (with rough timings, Berlin version)
 
 1. Title (5s)
 2. How a CRT works: gun, magnets, phosphor (`scenes/crt.ts`) (30s)
 3. The signal: one line, H sync, the whole raster, V sync (`scenes/scan.ts`) (50s)
 4. Colour: luma, subcarrier, burst (`scenes/colour.ts`) (40s)
 5. PAL vs NTSC phasors and scope (`scenes/pal.ts`, 9 key presses) (40s, likely more)
-6. Berlin, 25 August 1967 (20s)
+6. Berlin, 25 August 1967 (20s) (cut for Vienna)
 7. Why I care: jsbeeb RGB vs PAL (30s)
 8. It got out of hand: photos, PALindrome chain (`scenes/chain.ts`), Wonder Boy GIF (60s)
 9. Danke (5s)

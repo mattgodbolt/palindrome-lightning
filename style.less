@@ -690,3 +690,222 @@ tr.highlight-line {
 .side-label.even-line {
   fill: #66b8ff;
 }
+
+// ---------------------------------------------------------------------------
+// C++ scenes: code listings drawn in SVG (scenes/code.ts), so lines can be lit
+// on the same timeline as the diagram beside them.
+// ---------------------------------------------------------------------------
+@stage-src: #ffc180;
+@stage-dec: #ff8200;
+@stage-dep: #7dffb0;
+@warn: #ff5a5a;
+
+.code text {
+  white-space: pre;
+  font-family: var(--r-code-font);
+  fill: var(--hrt-ghost);
+}
+.code-line {
+  --active: 0;
+  --warn: 0;
+}
+.code-bar {
+  fill: color-mix(in srgb, var(--hrt-orange), @warn calc(var(--warn) * 100%));
+  fill-opacity: ~"calc(max(var(--active), var(--warn)) * 0.28)";
+}
+.code-line.stage-src .code-bar {
+  fill: @stage-src;
+}
+.code-line.stage-dec .code-bar {
+  fill: @stage-dec;
+}
+.code-line.stage-dep .code-bar {
+  fill: @stage-dep;
+}
+.tok-keyword {
+  fill: #ff9de2;
+}
+.tok-ns {
+  fill: #66b8ff;
+}
+.tok-number {
+  fill: #ffe066;
+}
+.tok-string {
+  fill: @trace;
+}
+.tok-attr {
+  fill: var(--hrt-slate);
+  font-style: italic;
+}
+.tok-comment {
+  fill: var(--hrt-slate);
+  font-style: italic;
+}
+.code.asm text {
+  fill: var(--hrt-amber);
+}
+.side-label.warn {
+  fill: @warn;
+}
+.panel-label {
+  fill: var(--hrt-slate);
+  font-size: 28px;
+}
+.strike line {
+  stroke: @warn;
+  stroke-width: 4;
+}
+
+// Phasor scene
+.phasor-arm {
+  stroke: var(--hrt-ghost);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.sample-dot {
+  fill: var(--hrt-ghost);
+}
+.graph-axis {
+  stroke: var(--hrt-graphite);
+  stroke-width: 2;
+}
+.wave.magnitude {
+  stroke: #ffe066;
+  filter: drop-shadow(0 0 4px #ffe066);
+}
+
+// Pipeline scene: a Gantt chart, one colour per stage
+.row-label {
+  fill: var(--hrt-ghost);
+  font-size: 30px;
+  &.stage-src {
+    fill: @stage-src;
+  }
+  &.stage-dec {
+    fill: @stage-dec;
+  }
+  &.stage-dep {
+    fill: @stage-dep;
+  }
+}
+.gantt-lane {
+  fill: rgba(255, 255, 255, 0.04);
+  stroke: var(--hrt-graphite);
+  stroke-width: 1.5;
+}
+.gantt-bar {
+  --active: 0;
+  stroke: #66b8ff;
+  stroke-width: calc(var(--active) * 5px);
+  &.stage-src {
+    fill: @stage-src;
+  }
+  &.stage-dec {
+    fill: @stage-dec;
+  }
+  &.stage-dep {
+    fill: @stage-dep;
+  }
+}
+.gantt-num {
+  fill: var(--hrt-black);
+  font-size: 24px;
+  font-weight: 700;
+}
+.finish-line {
+  stroke: var(--hrt-ghost);
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+}
+.hop {
+  fill: none;
+  stroke: #66b8ff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px #66b8ff);
+}
+.equals {
+  fill: @trace;
+  font-size: 64px;
+  font-weight: 700;
+}
+
+// std::simd scene: lanes and the status board
+.lane-cell {
+  --active: 0;
+  fill: color-mix(in srgb, var(--hrt-space), #66b8ff calc(var(--active) * 80%));
+  stroke: var(--hrt-graphite);
+  stroke-width: 2;
+  &.acc {
+    fill: color-mix(in srgb, var(--hrt-space), @trace calc(var(--active) * 80%));
+  }
+}
+.lane-wire {
+  stroke: #66b8ff;
+  stroke-width: 3;
+}
+.tap-label {
+  fill: #66b8ff;
+  font-size: 32px;
+  font-family: var(--r-code-font);
+}
+.status-label {
+  fill: var(--hrt-ghost);
+  font-size: 34px;
+}
+.status-mark {
+  font-size: 48px;
+  font-weight: 700;
+  &.ok {
+    fill: @trace;
+  }
+  &.no {
+    fill: @warn;
+  }
+}
+.credit-label {
+  fill: var(--hrt-slate);
+  font-size: 26px;
+  font-style: italic;
+}
+
+// Demodulation scene
+.demod-axis {
+  stroke: var(--hrt-graphite);
+  stroke-width: 1.5;
+}
+.demod-label {
+  fill: var(--hrt-ghost);
+  font-size: 30px;
+  &.chroma-label {
+    fill: @chroma-trace;
+  }
+}
+.demod-code-label {
+  fill: var(--hrt-slate);
+  font-size: 24px;
+  font-family: var(--r-code-font);
+}
+.demod-op {
+  fill: var(--hrt-ghost);
+  font-size: 56px;
+  font-weight: 700;
+}
+.wave.product {
+  stroke: #66b8ff;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px #66b8ff);
+}
+.demod-mean {
+  stroke: @trace;
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px @trace);
+}
+.demod-uv {
+  fill: @trace;
+  font-size: 40px;
+  font-weight: 700;
+  font-style: italic;
+}

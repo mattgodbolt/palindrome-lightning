@@ -92,3 +92,37 @@ export function plot(x0: number, x1: number, f: (x: number) => number, stepPx = 
   for (let x = x0; x <= x1; x += stepPx) pts.push(`${x.toFixed(1)},${f(x).toFixed(1)}`);
   return `M${pts.join("L")}`;
 }
+
+/** The PAL slides' example colour: a skin tone, the thing NTSC famously got wrong. */
+export const SKIN: Rgb = { r: 0.85, g: 0.6, b: 0.45 };
+
+/**
+ * A ring of hues around a U/V wheel centred at (cx, cy), between radii r0 and
+ * r1. `colourAt(angle)` gives the colour for a maths angle (anticlockwise
+ * radians from +U).
+ */
+export function hueRing(
+  parent: Element,
+  cx: number,
+  cy: number,
+  r0: number,
+  r1: number,
+  colourAt: (angle: number) => string,
+  segments = 90,
+): SVGGElement {
+  const ring = el("g", {}, parent);
+  for (let i = 0; i < segments; i++) {
+    const a0 = (i / segments) * 2 * Math.PI;
+    const a1 = ((i + 1.05) / segments) * 2 * Math.PI;
+    const p = (r: number, a: number) => `${cx + r * Math.cos(a)},${cy - r * Math.sin(a)}`;
+    el(
+      "path",
+      {
+        d: `M${p(r0, a0)} L${p(r1, a0)} A${r1},${r1} 0 0 0 ${p(r1, a1)} L${p(r0, a1)} A${r0},${r0} 0 0 1 ${p(r0, a0)} Z`,
+        fill: colourAt((a0 + a1) / 2),
+      },
+      ring,
+    );
+  }
+  return ring;
+}

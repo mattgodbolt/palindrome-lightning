@@ -113,12 +113,24 @@ export default function RevealScene(): RevealPlugin {
         record.steps.seek(f + 1, opts);
       }
 
-      // One handler for every navigation event: seek each scene to its target
-      // step. Steps.seek animates only an adjacent step (stepping a fragment on
-      // the visible slide) and snaps larger jumps, so entering or leaving a slide
-      // never replays a whole timeline behind the fade transition.
-      function onNav(): void {
-        for (const c of built) seekFor(c, { animate: true });
+      // Stepping a fragment animates the current slide's scenes. Entering a slide
+      // snaps its scenes, so it never replays a timeline behind the fade. Scenes on
+      // the slide being left are reset to their start too, but only once the fade
+      // has finished: resetting at once showed as a flash of changing code on the
+      // outgoing slide, and never resetting meant re-entering visibly unwound it.
+      const RESET_AFTER_MS = 1000; // comfortably longer than the "fast" fade
+      function seekCurrent(animate: boolean): void {
+        const current = deck.getCurrentSlide();
+        for (const c of built) if (scenes.get(c)?.section === current) seekFor(c, { animate });
+      }
+      const onFragment = () => seekCurrent(true);
+      function onSlideChanged(): void {
+        seekCurrent(false);
+        const left = built.filter((c) => scenes.get(c)?.section !== deck.getCurrentSlide());
+        setTimeout(() => {
+          for (const c of left)
+            if (scenes.get(c)?.section !== deck.getCurrentSlide()) seekFor(c, { animate: false });
+        }, RESET_AFTER_MS);
       }
 
       // On load/reload/deep-link, reveal reads the URL hash before our fragments
@@ -151,9 +163,9 @@ export default function RevealScene(): RevealPlugin {
         for (const c of built) seekFor(c, { animate: false });
       });
 
-      deck.on("fragmentshown", onNav);
-      deck.on("fragmenthidden", onNav);
-      deck.on("slidechanged", onNav);
+      deck.on("fragmentshown", onFragment);
+      deck.on("fragmenthidden", onFragment);
+      deck.on("slidechanged", onSlideChanged);
     },
   };
 }
